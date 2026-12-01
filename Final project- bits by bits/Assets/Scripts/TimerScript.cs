@@ -7,6 +7,9 @@ public class TimerScript : MonoBehaviour
     public bool isRunning = false;
     public TextMeshProUGUI timerText;
 
+    public static float LastRunTime { get; private set; }
+    public static bool HasRun { get; private set; }
+
     void Start()
     {
         isRunning = true;
@@ -17,6 +20,12 @@ public class TimerScript : MonoBehaviour
         if (isRunning)
         {
             timer += Time.deltaTime;
+            LastRunTime = timer;
+
+            if (timer > 0f)
+            {
+                HasRun = true;
+            }
         }
 
         if (timerText != null)
@@ -35,11 +44,15 @@ public class TimerScript : MonoBehaviour
     public void StopTimer()
     {
         isRunning = false;
+        LastRunTime = timer;
+        HasRun = true;
     }
 
     public void ResetTimer()
     {
         timer = 0f;
         isRunning = false;
+        LastRunTime = 0f;
+        HasRun = false;
     }
 }
