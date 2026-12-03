@@ -88954,7 +88954,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4004699191221510415, guid: 7fdc3a55bf4917c40b84a1a319cb377b, type: 3}
       propertyPath: moveSpeed
-      value: 10
+      value: 8.8
       objectReference: {fileID: 0}
     - target: {fileID: 4004699191221510415, guid: 7fdc3a55bf4917c40b84a1a319cb377b, type: 3}
       propertyPath: spinDuration
@@ -88971,6 +88971,10 @@ PrefabInstance:
     - target: {fileID: 4004699191221510415, guid: 7fdc3a55bf4917c40b84a1a319cb377b, type: 3}
       propertyPath: verticalSpeed
       value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 4004699191221510415, guid: 7fdc3a55bf4917c40b84a1a319cb377b, type: 3}
+      propertyPath: speedMultiplier
+      value: 1.6
       objectReference: {fileID: 0}
     - target: {fileID: 5544846976505561723, guid: 7fdc3a55bf4917c40b84a1a319cb377b, type: 3}
       propertyPath: m_Name
