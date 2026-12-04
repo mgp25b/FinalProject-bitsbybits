@@ -19,8 +19,10 @@ public class MainMovement : MonoBehaviour
     private bool isSpinning = false;
     private float currentSpeedMultiplier = 1f;
     private Rigidbody2D rb;
+    private AnnouncerAudio announcer;
 
-    // ENGINE AUDIO DATA
+    public bool IsSpinning => isSpinning;
+
     public float CurrentMovementSpeed { get; private set; }
 
     public float MaximumMovementSpeed
@@ -39,6 +41,7 @@ public class MainMovement : MonoBehaviour
     private void Start()
     {
         rb = GetComponent<Rigidbody2D>();
+        announcer = GetComponent<AnnouncerAudio>();
     }
 
     void Update()
@@ -78,7 +81,6 @@ public class MainMovement : MonoBehaviour
 
         transform.Translate(movement * Time.deltaTime, Space.World);
 
-        // ENGINE AUDIO: report movement speed
         CurrentMovementSpeed = movement.magnitude;
     }
 
@@ -107,6 +109,9 @@ public class MainMovement : MonoBehaviour
     {
         currentSpeedMultiplier = speedMultiplier;
 
+        if (announcer != null)
+            announcer.PlaySpeedBoost();
+
         yield return new WaitForSeconds(boostDuration);
 
         currentSpeedMultiplier = 1f;
@@ -115,6 +120,9 @@ public class MainMovement : MonoBehaviour
     private IEnumerator SpinAndPause()
     {
         isSpinning = true;
+
+        if (announcer != null)
+            announcer.PlayObstacleHit();
 
         float elapsedTime = 0f;
 
@@ -139,4 +147,3 @@ public class MainMovement : MonoBehaviour
         isSpinning = false;
     }
 }
-

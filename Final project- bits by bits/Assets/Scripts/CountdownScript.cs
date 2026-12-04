@@ -1,3 +1,4 @@
+
 using UnityEngine;
 using TMPro;
 
@@ -18,6 +19,12 @@ public class CountdownScript : MonoBehaviour
         isCountingDown = true;
         Time.timeScale = 0f;
 
+        AnnouncerAudio announcer =
+            FindFirstObjectByType<AnnouncerAudio>();
+
+        if (announcer != null)
+            announcer.PlayCountdown();
+
         if (countdownText != null)
         {
             countdownText.text = Mathf.CeilToInt(currentTime).ToString();
@@ -33,9 +40,7 @@ public class CountdownScript : MonoBehaviour
             if (goDisplayTime <= 0f)
             {
                 if (countdownText != null)
-                {
                     countdownText.text = "";
-                }
 
                 isShowingGo = false;
                 enabled = false;
@@ -45,16 +50,18 @@ public class CountdownScript : MonoBehaviour
         }
 
         if (!isCountingDown)
-        {
             return;
-        }
 
         currentTime -= Time.unscaledDeltaTime;
-        int displayValue = Mathf.CeilToInt(Mathf.Max(currentTime, 0f));
+
+        int displayValue = Mathf.CeilToInt(
+            Mathf.Max(currentTime, 0f)
+        );
 
         if (countdownText != null)
         {
-            countdownText.text = displayValue > 0 ? displayValue.ToString() : "GO!";
+            countdownText.text =
+                displayValue > 0 ? displayValue.ToString() : "GO!";
         }
 
         if (currentTime <= 0f)
@@ -62,12 +69,11 @@ public class CountdownScript : MonoBehaviour
             isCountingDown = false;
             isShowingGo = true;
             goDisplayTime = goDisplayDuration;
+
             Time.timeScale = 1f;
 
             if (countdownText != null)
-            {
                 countdownText.text = "GO!";
-            }
         }
     }
 }
